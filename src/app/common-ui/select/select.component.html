@@ -9,7 +9,7 @@
 <app-input
   placeholder="Поиск..."
   prefixIcon="search"
-  [(ngModel)]="searchTerm"
+  [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event || '')"
 ></app-input>
 
 <div
@@ -20,7 +20,7 @@
 @for (item of filteredItems(); track item.id) {
   <div cdkDrag class="select-component">
       <app-checkbox
-        [checked]="selectedItems.includes(item)"
+        [checked]="isSelected(item)"
         (checkedChange)="onItemSelect(item, $event)"
         [label]="true"
       >

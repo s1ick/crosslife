@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, signal } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,7 +7,6 @@ import { InputComponent } from '../../components/input/input.component';
 import { CheckboxComponent } from '../../components/checkbox/checkbox.component';
 import { City } from '../../models/city.model';
 
-7
 
 @Component({
   selector: 'app-select',
@@ -24,59 +23,48 @@ import { City } from '../../models/city.model';
   templateUrl: './select.component.html',
   styleUrls: ['./select.component.scss'],
 })
-export class SelectComponent implements OnInit {
+export class SelectComponent implements OnChanges {
   @Input() items: City[] = [];
-  @Input() isMultiple: boolean = false;
+  @Input() isMultiple = false;
   @Input() selectedItems: City[] = [];
-
   @Output() selectedItemsChange = new EventEmitter<City[]>();
   @Output() goBackEvent = new EventEmitter<void>();
 
-  searchTerm: string = '';
-  sortedItems = signal<City[]>([]);
-  userDefinedOrder = signal<number[]>([]);
+  readonly searchTerm = signal('');
+  private readonly ordered = signal<City[]>([]);
+  readonly filteredItems = computed(() => {
+    const query = this.searchTerm().trim().toLowerCase();
+    return this.ordered().filter(city => city.name.toLowerCase().includes(query));
+  });
 
-  ngOnInit(): void {
-    this.updateSortedItems();
-  }
-
-  updateSortedItems(): void {
-    const sorted = [...this.items].sort((a, b) => a.name.localeCompare(b.name));
-    this.sortedItems.set(sorted);
-    this.userDefinedOrder.set(sorted.map((_, index) => index));
-  }
-  shouldShowLabel(item: City): boolean {
-    return !!item.name;
-  }
-  filteredItems(): City[] {
-    const filtered = this.sortedItems().filter(item =>
-      item.name.toLowerCase().includes(this.searchTerm.toLowerCase())
-    );
-    return this.userDefinedOrder()
-      .map(index => this.sortedItems()[index])
-      .filter(item => filtered.includes(item));
-  }
-
-  onItemSelect(item: any, isChecked: boolean): void {
-    if (this.isMultiple) {
-      if (isChecked) {
-        this.selectedItems.push(item);
-      } else {
-        this.selectedItems = this.selectedItems.filter(i => i !== item);
-      }
-    } else {
-      this.selectedItems = isChecked ? [item] : [];
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['items']) {
+      this.ordered.set([...this.items].sort((a, b) => a.name.localeCompare(b.name)));
     }
-    this.selectedItemsChange.emit([...this.selectedItems]);
+  }
+
+  isSelected(item: City): boolean {
+    return this.selectedItems.some(city => city.id === item.id);
+  }
+
+  onItemSelect(item: City, checked: boolean): void {
+    const remaining = this.isMultiple
+      ? this.selectedItems.filter(city => city.id !== item.id)
+      : [];
+    this.selectedItemsChange.emit(checked ? [...remaining, item] : remaining);
   }
 
   goBack(): void {
     this.goBackEvent.emit();
   }
 
-  drop(event: CdkDragDrop<string[]>): void {
-    const currentOrder = [...this.userDefinedOrder()];
-    moveItemInArray(currentOrder, event.previousIndex, event.currentIndex);
-    this.userDefinedOrder.set(currentOrder);
+  drop(event: CdkDragDrop<unknown>): void {
+    if (event.previousIndex === event.currentIndex) return;
+    // The CDK supplies positions in the filtered list. Keep hidden rows in their slots.
+    const visible = [...this.filteredItems()];
+    const ids = new Set(visible.map(city => city.id));
+    moveItemInArray(visible, event.previousIndex, event.currentIndex);
+    let next = 0;
+    this.ordered.update(rows => rows.map(city => ids.has(city.id) ? visible[next++] : city));
   }
 }
