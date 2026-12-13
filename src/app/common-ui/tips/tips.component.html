@@ -2,7 +2,9 @@
   @for (tip of tips; track tip.name) {
     <div class="tips">
       <span class="tips__text">{{ tip.name }}</span>
-      <span (click)="removeTag(tip)" class="remove-tag"><mat-icon>close</mat-icon></span>
+      <button type="button" [attr.aria-label]="'Убрать ' + tip.name" (click)="removeTag(tip)" class="remove-tag">
+        <app-icon name="close" />
+      </button>
     </div>
   }
 </div>

@@ -1,14 +1,18 @@
 <div class="list">
   @for (item of items; track item.id) {
     <a
-      [routerLink]="item.route" 
+      [routerLink]="item.route ?? null"
+      [attr.role]="item.route ? null : 'button'"
+      [attr.tabindex]="item.route ? null : 0"
+      (keydown.enter)="!item.route && setActiveItem(item)"
+      (keydown.space)="!item.route && setActiveItem(item)"
       class="list-item"
       [ngClass]="{ active: activeItem?.id === item.id }" 
       (click)="setActiveItem(item)" 
     >
-      <mat-icon class="list-item__icon">{{ item.icon }}</mat-icon>
+      <app-icon class="list-item__icon" [name]="item.icon" />
       @if (isExpanded) {
-        <span class="list-item__text" [@fadeText]="isExpanded ? 'visible' : 'hidden'">
+        <span class="list-item__text">
           {{ item.label || item.labelRoute }}
         </span>
       }

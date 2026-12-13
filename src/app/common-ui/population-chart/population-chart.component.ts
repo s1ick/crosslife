@@ -1,100 +1,56 @@
-import { Component, Input } from '@angular/core';
-import { Chart, registerables } from 'chart.js';
+import { Component, Input, ElementRef, ViewChild, AfterViewInit, OnChanges, OnDestroy } from '@angular/core';
+import { Chart, BarController, BarElement, CategoryScale, LinearScale, Tooltip, ChartData } from 'chart.js';
 import { City } from '../../models/city.model';
+
+Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
+
 @Component({
   selector: 'app-population-chart',
   standalone: true,
-  template: '<canvas id="populationChart"></canvas>'
+  template: '<canvas #plot role="img" aria-label="Население выбранных городов"></canvas>',
+  styles: [':host { position: relative; display: block; height: 320px; background: white; margin-block: 16px; }']
 })
-export class PopulationChartComponent {
-  @Input() region1Data: City[] = []; 
+export class PopulationChartComponent implements AfterViewInit, OnChanges, OnDestroy {
+  @Input() region1Data: City[] = [];
   @Input() region2Data: City[] = [];
+  @ViewChild('plot') private plot!: ElementRef<HTMLCanvasElement>;
+  private chart?: Chart<'bar', number[], string>;
 
-  private chart: any;
-
-  ngOnInit(): void {
-    this.createChart();
+  ngAfterViewInit(): void {
+    this.chart = new Chart(this.plot.nativeElement, {
+      type: 'bar',
+      data: this.data(),
+      options: {
+        animation: false,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } }
+      }
+    });
   }
 
   ngOnChanges(): void {
-    if (this.chart) {
-      this.updateChart();
-    }
-  }
-
-  private createChart(): void {
-    const ctx = document.getElementById('populationChart') as HTMLCanvasElement;
-    Chart.register(...registerables);
-  
-    this.chart = new Chart(ctx, {
-      type: 'bar',
-      data: this.getChartData(),
-      options: {
-        responsive: true, // График будет адаптивным
-        maintainAspectRatio: false, // Отключаем сохранение пропорций
-        plugins: {
-          legend: {
-            display: true,
-          },
-        },
-        scales: {
-          x: {
-            title: {
-              display: true,
-              text: 'Регионы',
-            },
-          },
-          y: {
-            title: {
-              display: true,
-              text: 'Население',
-            },
-          },
-        },
-      },
-    });
-  
-    ctx.style.maxHeight = '400px';
-  }
-  private updateChart(): void {
-    this.chart.data = this.getChartData();
+    if (!this.chart) return;
+    this.chart.data = this.data();
     this.chart.update();
   }
 
-  private getChartData(): any {
-    const labels = [
-      ...this.region1Data.map((city) => city.name),
-      ...this.region2Data.map((city) => city.name),
-    ];
+  ngOnDestroy(): void {
+    this.chart?.destroy();
+  }
 
-    const data = [
-      ...this.region1Data.map((city) => city.population),
-      ...this.region2Data.map((city) => city.population),
-    ];
+  snapshot(): string {
+    return this.plot.nativeElement.toDataURL('image/png');
+  }
 
+  private data(): ChartData<'bar', number[], string> {
+    const cities = [...this.region1Data, ...this.region2Data];
     return {
-      labels: labels,
-      datasets: [
-        {
-          label: 'Население',
-          data: data,
-          backgroundColor: [
-            'rgba(255, 99, 132, 0.6)',
-            'rgba(54, 162, 235, 0.6)',
-            'rgba(75, 192, 192, 0.6)',
-            'rgba(153, 102, 255, 0.6)',
-            'rgba(255, 159, 64, 0.6)',
-          ],
-          borderColor: [
-            'rgba(255, 99, 132, 1)',
-            'rgba(54, 162, 235, 1)',
-            'rgba(75, 192, 192, 1)',
-            'rgba(153, 102, 255, 1)',
-            'rgba(255, 159, 64, 1)',
-          ],
-          borderWidth: 1,
-        },
-      ],
+      labels: cities.map(city => city.name),
+      datasets: [{
+        label: 'Население',
+        data: cities.map(city => city.population),
+        backgroundColor: cities.map((_, i) => i < this.region1Data.length ? '#17679e' : '#c35038')
+      }]
     };
   }
 }

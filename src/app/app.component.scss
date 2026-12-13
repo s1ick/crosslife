@@ -2,42 +2,25 @@
   display: flex;
   min-height: 100vh;
 }
-::ng-deep {
+
 .drawer {
   width: 64px;
-  margin-bottom: 40px;
-  min-width: 64px;
-  transition: width 0.3s ease-in-out;
-  background-color: rgba(var(--color-bg), 0.4);
+  flex-shrink: 0;
   overflow: hidden;
-  box-shadow: 8px 0 20px rgba(0, 0, 0, 0.3);
-  nav {
-    padding: 20PX 8px;
-  }
-  .list-item {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: center;
-    align-items: center;
-    align-content: stretch;
-  }
-}
-}
-.drawer-opened {
-  width: 160px;
-  min-width: 160px;
+  box-shadow: 8px 0 20px rgb(0 0 0 / 30%);
+  transition: width 0.2s ease-in-out;
 }
 
+.drawer-opened { width: 160px; }
 .drawer-content {
   flex: 1;
-  padding: 20px;
-
-  &__inner {
-    padding: 20px;
-  }
+  min-width: 0;
+  padding: clamp(12px, 3vw, 32px);
 }
+.drawer-content__inner { padding-top: 20px; }
 
-mat-icon {
-  color: #fff;
+@media (max-width: 600px) {
+  .drawer-container { flex-direction: column; }
+  .drawer { width: 100%; }
+  .toggle-menu { display: none; }
 }

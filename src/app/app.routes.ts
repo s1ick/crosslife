@@ -1,13 +1,9 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './pages/home/home.component';
-import { NotFoundComponent } from './pages/not-found/not-found.component';
-import { AboutRegionsComponent } from './pages/about-regions/about-regions.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: 'home', component: HomeComponent },
-  { path: 'regions', component: AboutRegionsComponent },
-  { path: '404', component: NotFoundComponent },
+  { path: 'home', loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent) },
+  { path: 'regions', loadComponent: () => import('./pages/about-regions/about-regions.component').then(m => m.AboutRegionsComponent) },
+  { path: '404', loadComponent: () => import('./pages/not-found/not-found.component').then(m => m.NotFoundComponent) },
   { path: '**', redirectTo: '/404' },
 ];
-

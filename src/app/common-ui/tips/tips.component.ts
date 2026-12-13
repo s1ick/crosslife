@@ -1,11 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { City } from '../../models/city.model'; 
 import { CommonModule } from '@angular/common';
-import { MatIconModule } from '@angular/material/icon';
+import { IconComponent } from '../../icon.component';
 @Component({
   selector: 'app-tips',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, IconComponent],
   templateUrl: './tips.component.html',
   styleUrls: ['./tips.component.scss'],
 })

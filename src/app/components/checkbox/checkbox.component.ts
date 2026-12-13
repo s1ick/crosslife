@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { IconComponent } from '../../icon.component';
 
 @Component({
   selector: 'app-checkbox',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, IconComponent],
   templateUrl: './checkbox.component.html',
   styleUrls: ['./checkbox.component.scss'],
 })
@@ -14,9 +14,7 @@ export class CheckboxComponent {
   @Output() checkedChange = new EventEmitter<boolean>();
   @Input() label: boolean = true; 
 
-  toggle() {
-    this.checked = !this.checked;
-    console.log('Checkbox toggled:', this.checked); 
-    this.checkedChange.emit(this.checked);
+  toggle(): void {
+    this.checkedChange.emit(!this.checked);
   }
 }

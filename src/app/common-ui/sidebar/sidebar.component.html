@@ -1,8 +1,9 @@
-<nav class="sidebar" [class.expanded]="isExpanded">
-  <app-list
-    [items]="menuItems"
-    [isExpanded]="isExpanded"
-    [activeItem]="activeItem"
-    (itemClick)="onItemClick($event)" 
-  ></app-list>
+<nav aria-label="Основное меню" [class.expanded]="isExpanded">
+  @for (link of links; track link.route) {
+    <a [routerLink]="link.route" routerLinkActive="active" ariaCurrentWhenActive="page"
+      [attr.aria-label]="link.label" [title]="link.label">
+      <app-icon [name]="link.icon" />
+      <span>{{ link.label }}</span>
+    </a>
+  }
 </nav>

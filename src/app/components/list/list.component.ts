@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { IconComponent } from '../../icon.component';
 import { RouterModule } from '@angular/router';
 import { MenuItem } from '../../models/city.model';
 
 @Component({
   selector: 'app-list',
   standalone: true,
-  imports: [CommonModule, MatIconModule, RouterModule],
+  imports: [CommonModule, IconComponent, RouterModule],
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })

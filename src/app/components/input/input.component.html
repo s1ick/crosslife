@@ -1,7 +1,7 @@
 <div class="search">
   @if (prefixIcon) {
     <span class="prefix-icon">
-      <mat-icon>{{ prefixIcon }}</mat-icon>
+      <app-icon [name]="prefixIcon" />
     </span>
   }
   <input
@@ -13,7 +13,7 @@
   />
   @if (suffixIcon) {
     <span class="suffix-icon">
-      <mat-icon>{{ suffixIcon }}</mat-icon>
+      <app-icon [name]="suffixIcon" />
     </span>
   }
 </div>

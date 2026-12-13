@@ -15,7 +15,7 @@
     justify-content: center;
     transition: background-color 0.2s, border-color 0.2s;
 
-    mat-icon {
+    app-icon {
       font-size: 14px;
       color: white;
       opacity: 0;
@@ -28,7 +28,7 @@
     background-color: var(--color-accent);
     border-color: var(--color-accent);;
 
-    mat-icon {
+    app-icon {
       opacity: 1; 
     }
   }

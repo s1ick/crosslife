@@ -1,5 +1,4 @@
 @import "reset-css/reset.css";
-@import url("https://fonts.cdnfonts.com/css/sf-pro-display");
 @import "assets/variables.scss";
 
 *,
@@ -140,7 +139,7 @@ app-population-chart {
   height: 50px;
 }
 .active {
-  mat-icon {
+  app-icon {
     color: var(--color-accent) !important;
   }
 }

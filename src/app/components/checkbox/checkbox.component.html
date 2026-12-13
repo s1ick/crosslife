@@ -1,6 +1,6 @@
-<div class="custom-checkbox" (click)="toggle()">
+<div class="custom-checkbox" role="checkbox" tabindex="0" [attr.aria-checked]="checked" (click)="toggle()" (keydown.space)="$event.preventDefault(); toggle()">
   <div class="checkbox-icon" [class.checked]="checked">
-    <mat-icon *ngIf="checked">check</mat-icon>
+    <app-icon *ngIf="checked" name="check" />
   </div>
   <ng-content *ngIf="label"></ng-content> 
 </div>

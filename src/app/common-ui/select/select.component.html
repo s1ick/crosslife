@@ -1,8 +1,8 @@
 <div class="title-select-component">
-  <mat-icon (click)="goBack()">keyboard_arrow_left</mat-icon>
+  <button type="button" aria-label="Назад" (click)="goBack()">←</button>
   <span class="title-select-component__text">Выбрать из списка</span>
   @if (selectedItems.length > 0) {
-  <span class="title-select-component__status" (click)="goBack()">Готово</span>
+  <button type="button" class="title-select-component__status" (click)="goBack()">Готово</button>
   }
 </div>
 
