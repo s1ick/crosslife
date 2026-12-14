@@ -10,7 +10,7 @@
       [icon]="isDrawerOpen ? 'close' : 'menu'"
       (buttonClick)="toggleDrawer()"
     ></app-buttons>
-    <div class="drawer-content__inner">
+    <div role="main" class="drawer-content__inner">
       <router-outlet></router-outlet>
     </div>
   </div>
