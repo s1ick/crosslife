@@ -39,7 +39,7 @@
     "@types/jasmine": "~5.1.0",
     "@types/leaflet": "^1.9.16",
     "@types/node": "^20.17.24",
-    "@types/three": "^0.174.0",
+    "@types/three": "^0.187.0",
     "typescript": "~5.9.3",
     "storybook": "11.0.5",
     "@storybook/addon-docs": "11.0.5",
@@ -49,6 +49,6 @@
     "@analogjs/vite-plugin-angular": "^2.7.3",
     "vite": "^8.4.2",
     "@angular-devkit/core": "^21.2.33",
-    "@angular-devkit/architect": "~0.2102.33"
+    "@angular-devkit/architect": "~0.2203.1"
   }
 }
