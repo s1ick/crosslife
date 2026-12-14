@@ -1,18 +1,11 @@
-import type { StorybookConfig } from '@storybook/angular';
+import type { StorybookConfig } from '@storybook/angular-vite';
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(js|jsx|ts|tsx|mdx)'],
-  addons: [
-    '@storybook/addon-essentials', // Включает Docs
-    '@storybook/addon-interactions',
-    '@storybook/addon-onboarding',
-  ],
+  addons: ['@storybook/addon-docs'],
   framework: {
-    name: '@storybook/angular',
+    name: '@storybook/angular-vite',
     options: {},
-  },
-  docs: {
-    autodocs: true, // Включаем автоматическую генерацию документации
   },
 };
 

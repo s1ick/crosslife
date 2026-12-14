@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { CardComponent } from './card.component';
 
 const meta: Meta<CardComponent> = {
@@ -45,7 +45,7 @@ export const WithCustomClass: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <app-card [class]="customClass">
+      <app-card [customClass]="customClass">
         <div card-header>
           <h2>Заголовок карточки</h2>
           <p>Краткое описание карточки.</p>

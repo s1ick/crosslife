@@ -62,3 +62,4 @@
       margin: 0; // Убираем отступы
     }
   }
+.card-header:empty, .card-content:empty, .card-footer:empty { display: none; }

@@ -1,4 +1,4 @@
-import { Meta, StoryFn } from '@storybook/angular';
+import { Meta, StoryFn } from '@storybook/angular-vite';
 import { ButtonsComponent } from './buttons.component';
 
 /**
