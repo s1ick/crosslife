@@ -39,16 +39,16 @@
     "@types/jasmine": "~5.1.0",
     "@types/leaflet": "^1.9.16",
     "@types/node": "^20.17.24",
-    "@types/three": "^0.174.0",
+    "@types/three": "^0.187.0",
     "typescript": "~5.9.3",
-    "storybook": "11.0.5",
-    "@storybook/addon-docs": "11.0.5",
-    "playwright": "1.66.0",
+    "storybook": "11.0.7",
+    "@storybook/addon-docs": "11.0.7",
+    "playwright": "1.66.1",
     "@angular/build": "^21.2.33",
-    "@storybook/angular-vite": "11.0.5",
+    "@storybook/angular-vite": "11.0.7",
     "@analogjs/vite-plugin-angular": "^2.7.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "@angular-devkit/core": "^21.2.33",
-    "@angular-devkit/architect": "~0.2102.33"
+    "@angular-devkit/architect": "~0.2203.2"
   }
 }
